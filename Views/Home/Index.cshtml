@@ -1,0 +1,127 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-uc-blue">Dashboard</h2>
+        <a href="#" class="btn btn-outline-uc-gold rounded-pill px-4">Profile</a>
+    </div>
+
+    <div class="card shadow-lg mb-5 border-0">
+        <div class="card-header bg-uc-blue text-white fw-bold">
+            Welcome!
+        </div>
+        <div class="card-body">
+            <p class="mb-0">This is our <span class="fw-bold text-uc-gold">ELDNET Project</span></p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Gate Pass -->
+        <div class="col-md-4">
+            <div class="feature-card text-center h-100 p-4">
+                <i class="bi bi-door-open display-4 text-uc-blue mb-3"></i>
+                <h5 class="fw-bold text-uc-blue">Gate Pass</h5>
+                <p class="text-muted">Request and track gate passes.</p>
+                <a asp-controller="GatePass" asp-action="Create" class="btn btn-uc-blue w-100 mt-auto">Open</a>
+            </div>
+        </div>
+
+        <!-- Locker Request -->
+        <div class="col-md-4">
+            <div class="feature-card text-center h-100 p-4">
+                <i class="bi bi-box-seam display-4 text-success mb-3"></i>
+                <h5 class="fw-bold text-uc-blue">Locker Request</h5>
+                <p class="text-muted">Submit and manage locker requests.</p>
+                <a asp-controller="LockerRequest" asp-action="Create" class="btn btn-uc-gold w-100 mt-auto">Open</a>
+            </div>
+        </div>
+
+        <!-- Activity Reservation -->
+        <div class="col-md-4">
+            <div class="feature-card text-center h-100 p-4">
+                <i class="bi bi-calendar-event display-4 text-danger mb-3"></i>
+                <h5 class="fw-bold text-uc-blue">Activity Reservation</h5>
+                <p class="text-muted">Easily reserve spaces online.</p>
+                <a asp-controller="ActivityReservation" asp-action="Create" class="btn btn-uc-blue w-100 mt-auto">Open</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- UC Theme CSS -->
+<style>
+    /* UC Brand Colors */
+    .text-uc-blue {
+        color: #003366 !important;
+    }
+
+    .text-uc-gold {
+        color: #ffcc00 !important;
+    }
+
+    .bg-uc-blue {
+        background-color: #003366 !important;
+    }
+
+    .bg-uc-gold {
+        background-color: #ffcc00 !important;
+    }
+
+    .btn-uc-blue {
+        background-color: #003366 !important;
+        color: #fff !important;
+        border: none;
+    }
+
+        .btn-uc-blue:hover {
+            background-color: #00264d !important;
+            color: #ffcc00 !important;
+        }
+
+    .btn-uc-gold {
+        background-color: #ffcc00 !important;
+        color: #003366 !important;
+        border: none;
+        font-weight: 600;
+    }
+
+        .btn-uc-gold:hover {
+            background-color: #e6b800 !important;
+            color: #fff !important;
+        }
+
+    .btn-outline-uc-gold {
+        border: 2px solid #ffcc00 !important;
+        color: #ffcc00 !important;
+    }
+
+        .btn-outline-uc-gold:hover {
+            background-color: #ffcc00 !important;
+            color: #003366 !important;
+        }
+
+    body {
+        background-color: #f4f6f9;
+        color: #1a1a1a;
+        font-family: 'Segoe UI', 'Poppins', sans-serif;
+    }
+
+    .feature-card {
+        background: #ffffff;
+        border-radius: 15px;
+        border: 2px solid #00336620;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        display: flex;
+        flex-direction: column;
+    }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+</style>
+
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">

@@ -1,0 +1,98 @@
+﻿@model WebApplication1.Models.GatePass
+
+@{
+    ViewData["Title"] = "Create Gate Pass";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg border-0 rounded-3">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Gate Pass Application Form</h4>
+        </div>
+        <div class="card-body p-4">
+            <form asp-action="Create" method="post" enctype="multipart/form-data">
+
+                <!-- Personal Information -->
+                <h5 class="text-secondary mb-3">Personal Information</h5>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label asp-for="FullName" class="form-label fw-bold">Full Name</label>
+                        <input asp-for="FullName" class="form-control" placeholder="Enter your full name" />
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Address" class="form-label fw-bold">Address</label>
+                        <input asp-for="Address" class="form-control" placeholder="Enter your address" />
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Staff Type</label>
+                        <div class="form-check">
+                            <input type="radio" asp-for="StaffType" value="Non-Teaching Staff" class="form-check-input" id="staffNonTeaching" />
+                            <label for="staffNonTeaching" class="form-check-label">Non-Teaching Staff</label>
+                        </div>
+                        <div class="form-check">
+                            <input type="radio" asp-for="StaffType" value="Faculty" class="form-check-input" id="staffFaculty" />
+                            <label for="staffFaculty" class="form-check-label">Faculty</label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Department" class="form-label fw-bold">Department</label>
+                        <input asp-for="Department" class="form-control" placeholder="Enter department" />
+                    </div>
+                </div>
+
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <label asp-for="CourseYear" class="form-label fw-bold">Course & Year</label>
+                        <input asp-for="CourseYear" class="form-control" placeholder="e.g., BSIT 3rd Year" />
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="DateApplied" class="form-label fw-bold">Date Applied</label>
+                        <input asp-for="DateApplied" type="date" class="form-control" />
+                    </div>
+                </div>
+
+                <!-- Vehicle Information -->
+                <h5 class="text-secondary mb-3">Vehicle Information</h5>
+                <div class="row mb-3">
+                    <div class="col-md-4">
+                        <label asp-for="VehiclePlateNo" class="form-label fw-bold">Plate Number</label>
+                        <input asp-for="VehiclePlateNo" class="form-control" placeholder="Enter plate no." />
+                    </div>
+                    <div class="col-md-4">
+                        <label asp-for="VehicleType" class="form-label fw-bold">Vehicle Type</label>
+                        <input asp-for="VehicleType" class="form-control" placeholder="Car / Motorcycle" />
+                    </div>
+                    <div class="col-md-4">
+                        <label asp-for="Maker" class="form-label fw-bold">Maker</label>
+                        <input asp-for="Maker" class="form-control" placeholder="Toyota, Honda..." />
+                    </div>
+                </div>
+
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <label asp-for="Color" class="form-label fw-bold">Color</label>
+                        <input asp-for="Color" class="form-control" placeholder="Black, White..." />
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="RegistrationExpiryDate" class="form-label fw-bold">Registration Expiry</label>
+                        <input asp-for="RegistrationExpiryDate" type="date" class="form-control" />
+                    </div>
+                </div>
+
+                <!-- File Upload -->
+                <div class="mb-4">
+                    <label asp-for="AttachedStudyLoadAndRegistration" class="form-label fw-bold">Attach Study Load & Registration</label>
+                    <input asp-for="AttachedStudyLoadAndRegistration" type="file" class="form-control" />
+                </div>
+
+                <!-- Submit -->
+                <div class="d-flex justify-content-end">
+                    <button type="submit" class="btn btn-primary px-4">Submit Application</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

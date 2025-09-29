@@ -1,0 +1,89 @@
+﻿@model WebApplication1.Models.ActivityReservation
+
+@{
+    ViewData["Title"] = "Edit Reservation";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">EDIT ACTIVITY RESERVATION</h2>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-4">
+            <form asp-action="Edit" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="Id" />
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Name of Organization</label>
+                            <input asp-for="Organization" class="form-control" />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Activity Title</label>
+                            <input asp-for="ActivityTitle" class="form-control" />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Venue</label>
+                            <input asp-for="Venue" class="form-control" />
+                        </div>
+                        <div class="mb-3 row">
+                            <div class="col-md-6">
+                                <label class="form-label">Date Needed</label>
+                                <input asp-for="DateNeeded" type="date" class="form-control" />
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Time From</label>
+                                <input asp-for="TimeFrom" type="time" class="form-control" />
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Time To</label>
+                                <input asp-for="TimeTo" type="time" class="form-control" />
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Participants</label>
+                            <input asp-for="Participants" class="form-control" />
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Speaker</label>
+                            <input asp-for="Speaker" class="form-control" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Purpose / Objective</label>
+                            <textarea asp-for="Purpose" class="form-control" rows="3"></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Equipment & Other Facilities Needed</label>
+                            <textarea asp-for="Equipment" class="form-control" rows="3"></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Nature of Activity</label>
+                            <input asp-for="Nature" class="form-control" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Source of Funds</label>
+                            <input asp-for="Funds" class="form-control" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between mt-4">
+                    <a asp-action="Index" class="btn btn-secondary">Back</a>
+                    <button type="submit" class="btn btn-warning">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

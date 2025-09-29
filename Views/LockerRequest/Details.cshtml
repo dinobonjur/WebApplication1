@@ -1,0 +1,45 @@
+﻿@model WebApplication1.Models.LockerRequest
+
+@{
+    ViewData["Title"] = "Locker Request Details";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">LOCKER REQUEST DETAILS</h2>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-4">
+            <dl class="row">
+                <dt class="col-sm-3 fw-bold">Name</dt>
+                <dd class="col-sm-9">@Model.Name</dd>
+
+                <dt class="col-sm-3 fw-bold">ID Number</dt>
+                <dd class="col-sm-9">@Model.IdNumber</dd>
+
+                <dt class="col-sm-3 fw-bold">Locker Number</dt>
+                <dd class="col-sm-9">@Model.LockerNumber</dd>
+
+                <dt class="col-sm-3 fw-bold">Semester</dt>
+                <dd class="col-sm-9">@Model.Semester</dd>
+
+                <dt class="col-sm-3 fw-bold">Contact Number</dt>
+                <dd class="col-sm-9">@Model.ContactNumber</dd>
+
+                <dt class="col-sm-3 fw-bold">Attachment</dt>
+                <dd class="col-sm-9">
+                    @* If you store a path (AttachmentPath) in DB, render a link here. Right now Attachment is IFormFile (not persisted). *@
+                    <span class="text-muted">If you uploaded a file it will be available in the approver console after saving.</span>
+                </dd>
+            </dl>
+
+            <div class="d-flex justify-content-between mt-4">
+                <a asp-action="Index" class="btn btn-secondary">Back</a>
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-3 text-center">
+        <p class="text-muted small">Approver: Engr. Jessie Flores — review status appears in the admin panel.</p>
+    </div>
+</div>

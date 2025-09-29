@@ -1,0 +1,74 @@
+﻿@model WebApplication1.Models.ActivityReservation
+@{
+    ViewData["Title"] = "Activity Reservation Form";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg border-0">
+        <div class="card-header bg-uc-blue text-white fw-bold">
+            Activity Reservation Form
+        </div>
+        <div class="card-body">
+            <form asp-action="Create">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label asp-for="Organization" class="form-label fw-bold"></label>
+                        <input asp-for="Organization" class="form-control" />
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="ActivityTitle" class="form-label fw-bold"></label>
+                        <input asp-for="ActivityTitle" class="form-control" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Venue" class="form-label fw-bold"></label>
+                        <input asp-for="Venue" class="form-control" />
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="DateNeeded" class="form-label fw-bold"></label>
+                        <input asp-for="DateNeeded" class="form-control" type="date" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="TimeFrom" class="form-label fw-bold"></label>
+                        <input asp-for="TimeFrom" class="form-control" type="time" />
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="TimeTo" class="form-label fw-bold"></label>
+                        <input asp-for="TimeTo" class="form-control" type="time" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Participants" class="form-label fw-bold"></label>
+                        <input asp-for="Participants" class="form-control" />
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Speaker" class="form-label fw-bold"></label>
+                        <input asp-for="Speaker" class="form-control" />
+                    </div>
+
+                    <div class="col-md-12">
+                        <label asp-for="Purpose" class="form-label fw-bold"></label>
+                        <textarea asp-for="Purpose" class="form-control"></textarea>
+                    </div>
+
+                    <div class="col-md-12">
+                        <label asp-for="Equipment" class="form-label fw-bold"></label>
+                        <textarea asp-for="Equipment" class="form-control"></textarea>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Nature" class="form-label fw-bold"></label>
+                        <input asp-for="Nature" class="form-control" />
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Funds" class="form-label fw-bold"></label>
+                        <input asp-for="Funds" class="form-control" />
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-uc-blue mt-3">Submit</button>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,56 @@
+﻿@model WebApplication1.Models.ActivityReservation
+
+@{
+    ViewData["Title"] = "Reservation Details";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">RESERVATION DETAILS</h2>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-4">
+            <dl class="row">
+                <dt class="col-sm-3 fw-bold">Organization</dt>
+                <dd class="col-sm-9">@Model.Organization</dd>
+
+                <dt class="col-sm-3 fw-bold">Activity Title</dt>
+                <dd class="col-sm-9">@Model.ActivityTitle</dd>
+
+                <dt class="col-sm-3 fw-bold">Venue</dt>
+                <dd class="col-sm-9">@Model.Venue</dd>
+
+                <dt class="col-sm-3 fw-bold">Date Needed</dt>
+                <dd class="col-sm-9">@Model.DateNeeded.ToShortDateString()</dd>
+
+                <dt class="col-sm-3 fw-bold">Time From</dt>
+                <dd class="col-sm-9">@Model.TimeFrom.ToString("hh\\:mm")</dd>
+
+                <dt class="col-sm-3 fw-bold">Time To</dt>
+                <dd class="col-sm-9">@Model.TimeTo.ToString("hh\\:mm")</dd>
+
+                <dt class="col-sm-3 fw-bold">Participants</dt>
+                <dd class="col-sm-9">@Model.Participants</dd>
+
+                <dt class="col-sm-3 fw-bold">Speaker</dt>
+                <dd class="col-sm-9">@Model.Speaker</dd>
+
+                <dt class="col-sm-3 fw-bold">Purpose</dt>
+                <dd class="col-sm-9">@Model.Purpose</dd>
+
+                <dt class="col-sm-3 fw-bold">Equipment</dt>
+                <dd class="col-sm-9">@Model.Equipment</dd>
+
+                <dt class="col-sm-3 fw-bold">Nature</dt>
+                <dd class="col-sm-9">@Model.Nature</dd>
+
+                <dt class="col-sm-3 fw-bold">Source of Funds</dt>
+                <dd class="col-sm-9">@Model.Funds</dd>
+            </dl>
+
+            <div class="d-flex justify-content-between mt-3">
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
+                <a asp-action="Index" class="btn btn-secondary">Back to list</a>
+            </div>
+        </div>
+    </div>
+</div>
